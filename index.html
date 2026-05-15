@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Solar System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Control panel -->
+        <div class="control-panel">
+            <div class="controls">
+                <button id="pauseBtn" class="btn btn-primary">
+                    <span class="btn-icon">⏸</span>
+                    <span class="btn-text">Pause</span>
+                </button>
+                
+                <div class="speed-control">
+                    <label for="speedSlider">Speed:</label>
+                    <input 
+                        type="range" 
+                        id="speedSlider" 
+                        min="0.1" 
+                        max="3" 
+                        step="0.1" 
+                        value="1"
+                    >
+                    <span id="speedValue">1x</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solar system visualization -->
+        <div class="solar-system-wrapper">
+            <svg class="orbit-canvas" viewBox="0 0 900 900">
+                <!-- Orbit paths - synchronized with planet positions -->
+                <circle class="orbit" cx="450" cy="450" r="120" />
+                <circle class="orbit" cx="450" cy="450" r="160" />
+                <circle class="orbit" cx="450" cy="450" r="200" />
+                <circle class="orbit" cx="450" cy="450" r="240" />
+                <circle class="orbit" cx="450" cy="450" r="300" />
+                <circle class="orbit" cx="450" cy="450" r="350" />
+                <circle class="orbit" cx="450" cy="450" r="390" />
+                <circle class="orbit" cx="450" cy="450" r="420" />
+            </svg>
+
+            <!-- Celestial bodies container -->
+            <div class="space-container">
+                <!-- Sun -->
+                <div class="sun">
+                    <div class="sun-glow"></div>
+                    <div class="sun-core"></div>
+                    <label class="label">Sun</label>
+                </div>
+
+                <!-- Mercury -->
+                <div class="orbital-group" data-planet="mercury">
+                    <div class="planet mercury">
+                        <label class="label">Mercury</label>
+                    </div>
+                </div>
+
+                <!-- Venus -->
+                <div class="orbital-group" data-planet="venus">
+                    <div class="planet venus">
+                        <label class="label">Venus</label>
+                    </div>
+                </div>
+
+                <!-- Earth -->
+                <div class="orbital-group" data-planet="earth">
+                    <div class="planet earth">
+                        <label class="label">Earth</label>
+                        <!-- Moon orbiting Earth -->
+                        <div class="moon-orbit">
+                            <div class="moon"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mars -->
+                <div class="orbital-group" data-planet="mars">
+                    <div class="planet mars">
+                        <label class="label">Mars</label>
+                    </div>
+                </div>
+
+                <!-- Jupiter -->
+                <div class="orbital-group" data-planet="jupiter">
+                    <div class="planet jupiter">
+                        <label class="label">Jupiter</label>
+                    </div>
+                </div>
+
+                <!-- Saturn -->
+                <div class="orbital-group" data-planet="saturn">
+                    <div class="planet saturn">
+                        <div class="rings"></div>
+                        <label class="label">Saturn</label>
+                    </div>
+                </div>
+
+                <!-- Uranus -->
+                <div class="orbital-group" data-planet="uranus">
+                    <div class="planet uranus">
+                        <label class="label">Uranus</label>
+                    </div>
+                </div>
+
+                <!-- Neptune -->
+                <div class="orbital-group" data-planet="neptune">
+                    <div class="planet neptune">
+                        <label class="label">Neptune</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info section -->
+        <div class="info-panel">
+            <p class="info-text">Click pause to stop the orbits • Adjust speed with the slider</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
